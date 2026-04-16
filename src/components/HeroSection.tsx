@@ -1,89 +1,73 @@
 import { motion } from "framer-motion";
-import { Phone } from "lucide-react";
-import heroImage from "@/assets/hero-illustration.jpg";
+import { Phone, Globe, Clock, Shield } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const HeroSection = () => {
-  return (
-    <section className="relative overflow-hidden py-20 md:py-28">
-      {/* Decorative circles */}
-      <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-primary/5" />
-      <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-accent/10" />
+const HeroSection = () => (
+  <section className="relative overflow-hidden py-16 md:py-24">
+    <div className="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-primary/5 blur-3xl" />
+    <div className="absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-accent/5 blur-3xl" />
 
-      <div className="container mx-auto px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          {/* Left content */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <span className="mb-4 inline-block rounded-full bg-primary/10 px-4 py-1.5 font-body text-sm font-medium text-primary">
-              Voice-First Health AI
-            </span>
-            <h1 className="mb-6 font-display text-4xl font-800 leading-tight tracking-tight text-foreground md:text-5xl lg:text-6xl">
-              Health guidance for{" "}
-              <span className="text-gradient-primary">every voice,</span>{" "}
-              every language
-            </h1>
-            <p className="mb-8 max-w-lg font-body text-lg leading-relaxed text-muted-foreground">
-              AarogyaVaani is an AI health companion you reach by simply making a phone call. 
-              No smartphone needed. No app. No internet. Just your voice — in Hindi or English.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href="#how-it-works"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-hero px-7 py-3.5 font-body font-semibold text-primary-foreground shadow-soft transition-transform hover:scale-105"
-              >
-                <Phone className="h-5 w-5" />
-                See How It Works
-              </a>
-              <a
-                href="#architecture"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-primary/20 px-7 py-3.5 font-body font-semibold text-primary transition-colors hover:bg-primary/5"
-              >
-                Explore Architecture
-              </a>
-            </div>
-
-            {/* Stats row */}
-            <div className="mt-12 flex gap-10">
-              {[
-                { value: "650M+", label: "Rural Indians underserved" },
-                { value: "<5s", label: "Response time" },
-                { value: "2", label: "Languages supported" },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <div className="font-display text-2xl font-bold text-primary">{stat.value}</div>
-                  <div className="font-body text-sm text-muted-foreground">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right illustration */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative flex justify-center"
-          >
-            {/* Pulsing ring behind */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="h-72 w-72 animate-pulse-ring rounded-full bg-accent/20 md:h-96 md:w-96" />
-            </div>
-            <img
-              src={heroImage}
-              alt="Rural Indian woman using a phone for health guidance"
-              className="relative z-10 w-full max-w-md rounded-3xl shadow-card"
-              width={1280}
-              height={768}
-            />
-          </motion.div>
+    <div className="container mx-auto px-5">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="mx-auto max-w-3xl text-center"
+      >
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+          <Phone className="h-4 w-4" />
+          Voice-First Health AI
         </div>
-      </div>
-    </section>
-  );
-};
+
+        <h1 className="mb-5 text-4xl font-extrabold leading-tight tracking-tight text-foreground md:text-5xl lg:text-6xl">
+          Your Health Guide,{" "}
+          <span className="text-primary">One Call Away</span>
+        </h1>
+
+        <p className="mx-auto mb-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          Get trusted health advice in <strong>Hindi</strong> or <strong>English</strong>.
+          No app needed. No internet needed. Just speak naturally — type or use your voice.
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <Link
+            to="/assistant"
+            className="inline-flex items-center gap-2 rounded-2xl bg-primary px-8 py-4 text-base font-bold text-primary-foreground shadow-card transition-all hover:opacity-90 active:scale-[0.98]"
+          >
+            <Phone className="h-5 w-5" />
+            Start Health Chat
+          </Link>
+          <Link
+            to="/assistant"
+            className="inline-flex items-center gap-2 rounded-2xl bg-accent px-8 py-4 text-base font-bold text-accent-foreground shadow-card transition-all hover:opacity-90 active:scale-[0.98]"
+          >
+            🎤 बात करें — Speak Now
+          </Link>
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.3 }}
+        className="mx-auto mt-16 grid max-w-2xl grid-cols-2 gap-4 md:grid-cols-4"
+      >
+        {[
+          { icon: Phone, label: "No App Needed" },
+          { icon: Globe, label: "Hindi & English" },
+          { icon: Clock, label: "Instant Reply" },
+          { icon: Shield, label: "Safe & Private" },
+        ].map((item) => (
+          <div key={item.label} className="flex flex-col items-center gap-2 rounded-2xl bg-card p-5 shadow-soft">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <item.icon className="h-5 w-5" />
+            </div>
+            <span className="text-center text-sm font-semibold text-foreground">{item.label}</span>
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  </section>
+);
 
 export default HeroSection;
