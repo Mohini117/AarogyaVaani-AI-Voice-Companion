@@ -12,6 +12,18 @@ dist
 dist-ssr
 *.local
 
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+.env.production.local
+.env.development.local
+.env.test.local
+
+# Supabase secrets
+.supabase/secrets.json
+supabase/.temp/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -22,3 +34,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE specific files
+*.swp
+*.swo
+*~

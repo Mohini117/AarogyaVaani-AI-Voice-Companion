@@ -1,4 +1,4 @@
-import { Thermometer, Brain, Wind, Droplets, Baby, Heart } from "lucide-react";
+import { Baby, Brain, Droplets, Heart, Thermometer, Wind } from "lucide-react";
 
 const symptoms = [
   { icon: Thermometer, label: "Fever", labelHi: "बुखार" },
@@ -16,16 +16,17 @@ interface Props {
 
 const QuickSymptoms = ({ onSelect, disabled }: Props) => (
   <div className="flex flex-wrap justify-center gap-2">
-    {symptoms.map((s) => (
+    {symptoms.map((symptom) => (
       <button
-        key={s.label}
-        onClick={() => onSelect(`I have ${s.label.toLowerCase()}`)}
+        key={symptom.label}
+        type="button"
+        onClick={() => onSelect(`I have ${symptom.label.toLowerCase()}`)}
         disabled={disabled}
-        className="flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground shadow-soft transition-all hover:border-primary hover:bg-primary/5 active:scale-95 disabled:opacity-50"
+        className="flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground shadow-soft transition-colors hover:border-primary hover:bg-primary/5 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        <s.icon className="h-4 w-4 text-primary" />
-        <span>{s.label}</span>
-        <span className="text-muted-foreground">/ {s.labelHi}</span>
+        <symptom.icon className="h-4 w-4 text-primary" />
+        <span>{symptom.label}</span>
+        <span className="text-muted-foreground">/ {symptom.labelHi}</span>
       </button>
     ))}
   </div>
