@@ -1,69 +1,70 @@
 import { motion } from "framer-motion";
-import { Phone, MessageSquare, Heart } from "lucide-react";
+import { Mic, MessageCircle, HeartPulse } from "lucide-react";
 
 const steps = [
   {
-    icon: Phone,
-    title: "Make a Call",
-    description: "Dial in from any basic phone. No smartphone, app, or internet needed on your end.",
-    color: "bg-primary/10 text-primary",
+    icon: Mic,
+    step: "1",
+    title: "Speak or Type",
+    titleHi: "बोलें या लिखें",
+    desc: "Tell us how you feel — in Hindi or English. Use your voice or keyboard.",
   },
   {
-    icon: MessageSquare,
-    title: "Speak Naturally",
-    description: "Describe your symptoms in Hindi or English. The AI understands conversational, everyday language.",
-    color: "bg-accent/10 text-accent",
+    icon: MessageCircle,
+    step: "2",
+    title: "Get Advice",
+    titleHi: "सलाह पाएं",
+    desc: "Our AI health guide gives you clear, simple advice in your language — instantly.",
   },
   {
-    icon: Heart,
-    title: "Get Guidance",
-    description: "Receive warm, accurate health advice spoken back in your language — in under 5 seconds.",
-    color: "bg-primary/10 text-primary",
+    icon: HeartPulse,
+    step: "3",
+    title: "Feel Better",
+    titleHi: "बेहतर महसूस करें",
+    desc: "Follow the guidance. For serious symptoms, we'll tell you to visit a doctor or call 108.",
   },
 ];
 
-const HowItWorks = () => {
-  return (
-    <section id="how-it-works" className="py-20 md:py-28">
-      <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16 text-center"
-        >
-          <span className="mb-3 inline-block font-body text-sm font-semibold uppercase tracking-widest text-accent">
-            Simple by Design
-          </span>
-          <h2 className="font-display text-3xl font-bold text-foreground md:text-4xl">
-            How AarogyaVaani Works
-          </h2>
-        </motion.div>
+const HowItWorks = () => (
+  <section id="how-it-works" className="bg-secondary/50 py-16 md:py-24">
+    <div className="container mx-auto px-5">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="mb-14 text-center"
+      >
+        <h2 className="mb-2 text-3xl font-bold text-foreground md:text-4xl">
+          How It Works
+        </h2>
+        <p className="text-muted-foreground">Simple as making a phone call</p>
+      </motion.div>
 
-        <div className="grid gap-8 md:grid-cols-3">
-          {steps.map((step, i) => (
-            <motion.div
-              key={step.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.15 }}
-              className="relative rounded-2xl bg-card p-8 shadow-soft"
-            >
-              <div className="absolute -top-5 left-8 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-warm font-body text-lg font-bold text-accent-foreground">
-                {i + 1}
+      <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-3">
+        {steps.map((s, i) => (
+          <motion.div
+            key={s.step}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.12 }}
+            className="relative rounded-2xl bg-card p-7 shadow-soft"
+          >
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground text-lg font-bold">
+                {s.step}
               </div>
-              <div className={`mb-5 mt-4 inline-flex rounded-xl p-3 ${step.color}`}>
-                <step.icon className="h-6 w-6" />
+              <div>
+                <h3 className="text-lg font-bold text-foreground">{s.title}</h3>
+                <p className="text-sm text-muted-foreground">{s.titleHi}</p>
               </div>
-              <h3 className="mb-2 font-display text-xl font-bold text-foreground">{step.title}</h3>
-              <p className="font-body leading-relaxed text-muted-foreground">{step.description}</p>
-            </motion.div>
-          ))}
-        </div>
+            </div>
+            <p className="leading-relaxed text-muted-foreground">{s.desc}</p>
+          </motion.div>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default HowItWorks;
